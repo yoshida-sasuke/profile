@@ -322,29 +322,41 @@
       font-size: 14px;
     }
 
-    .featured-record {
+    .case-layout {
       display: grid;
-      grid-template-columns: 160px minmax(0, 1fr);
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .case-layout--featured {
       border-top: 2px solid var(--gold);
-      border-bottom: 1px solid var(--border);
-      padding: 28px 0 32px;
+      padding-top: 32px;
     }
 
-    .record-year {
-      color: var(--gold);
+    .case-layout--secondary {
+      margin-top: 56px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
     }
 
-    .featured-record h3 {
-      margin-bottom: 10px;
-      font-size: clamp(24px, 3vw, 34px);
-      line-height: 1.3;
+    .case-copy h3 {
+      margin-bottom: 14px;
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1.35;
       letter-spacing: -.02em;
     }
 
-    .featured-record p {
-      max-width: 800px;
-      margin-bottom: 14px;
+    .case-copy > p {
+      color: #424a53;
+    }
+
+    .record-year--gold {
+      color: var(--gold);
+    }
+
+    .record-year--green {
+      color: var(--green);
     }
 
     .achievement-tag {
@@ -358,24 +370,6 @@
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 700;
-    }
-
-    .msp-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
-      gap: 48px;
-      margin-top: 56px;
-      align-items: start;
-    }
-
-    .msp-copy h3 {
-      margin-bottom: 14px;
-      font-size: clamp(25px, 3vw, 34px);
-      line-height: 1.35;
-    }
-
-    .msp-copy > p {
-      color: #424a53;
     }
 
     .case-list {
@@ -413,8 +407,6 @@
     .project-image {
       width: 100%;
       height: auto;
-      max-height: 280px;
-      object-fit: cover;
       border: 1px solid var(--border);
       border-radius: 4px;
       background: var(--surface);
@@ -594,10 +586,15 @@
       .hero { padding: 40px 0; }
 
       .hero-grid,
-      .msp-layout,
+      .case-layout,
       .about-grid {
         grid-template-columns: 1fr;
         gap: 32px;
+      }
+
+      .case-layout--secondary {
+        margin-top: 40px;
+        padding-top: 36px;
       }
 
       .profile-panel {
@@ -618,8 +615,7 @@
       .affiliations { margin-top: 8px; }
 
       .award-inner,
-      .section-heading,
-      .featured-record {
+      .section-heading {
         grid-template-columns: 1fr;
         gap: 12px;
       }
@@ -704,7 +700,7 @@
     <aside class="award-banner" aria-label="主要受賞歴">
       <div class="container award-inner">
         <div class="award-label">Selected Achievement</div>
-        <p class="award-copy">2025年 札幌まちづくりコンペティション 最優秀賞 — 市民・学生・行政をつなぐ持続可能な都市・地域デザインの提案</p>
+        <p class="award-copy">さっぽろまちづくりコンペティション2025 最優秀賞（1位） — Park-PFI制度を活用した公園づくり提案から、大通公園レゴ®ワークショップの企画・実施、2026年審査員へと展開</p>
       </div>
     </aside>
 
@@ -752,22 +748,53 @@
           </div>
         </div>
 
-        <article class="featured-record">
-          <div class="record-year">2025<br>AWARD</div>
-          <div>
-            <span class="achievement-tag">最優秀賞</span>
-            <h3>札幌まちづくりコンペティション</h3>
+        <article class="case-layout case-layout--featured">
+          <div class="case-copy">
+            <span class="achievement-tag">最優秀賞（1位）</span>
+            <p class="record-year record-year--gold">2025–2026 / CITY DESIGN &amp; CO-CREATION</p>
+            <h3>さっぽろまちづくりコンペティション2025<br>＆ 大通公園レゴ®ワークショップ</h3>
             <p>
-              札幌市主催の市民参加型まちづくりコンペティションにて最優秀賞を受賞。
-              市民・学生・行政の間にある情報や立場の隔たりを、対話を通じてつなぎ、
-              持続可能な都市・地域デザインとして提案しました。
+              札幌市まちづくり政策局主催「さっぽろまちづくりコンペティション2025」にて、
+              Park-PFI制度を活用し若者・企業・行政をつなぐ公園づくりを提案し最優秀賞（1位）を受賞。
+              その受賞と札幌市の伴走支援をきっかけに、大通公園をテーマにした市民参加型ワークショップを企画・実施し、
+              翌年のコンペでは前回受賞者枠の審査員・成果発表も務めました。
             </p>
+
+            <ul class="case-list">
+              <li>
+                <strong>PROPOSAL</strong>
+                <span>老朽化が進む都市公園をPark-PFIで地域共創の拠点へ変える『さっぽろParkオブザイヤー』を提案し最優秀賞を受賞。</span>
+              </li>
+              <li>
+                <strong>WORKSHOP</strong>
+                <span>受賞を契機に2025年9月、札幌市主催・北海道大学共催・北海道LSPファシリテーターズ協力でワークショップを企画・実施（北大エンレイソウ）。</span>
+              </li>
+              <li>
+                <strong>OUTCOME</strong>
+                <span>中学生から50代社会人まで28名がレゴ®シリアスプレイ®で理想の大通公園を制作・対話。90%以上が今後のまちづくり参画意欲を回答し、札幌市へ実施報告書を提出。</span>
+              </li>
+              <li>
+                <strong>FOLLOW-UP</strong>
+                <span>2026年3月の「まちづくりコンペティション2026」にて、前回受賞者枠の審査員（事前・本審査）および取り組みの成果発表を担当。</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="image-stack">
+            <figure>
+              <img class="project-image" src="assets/sapporo-lego-odori.jpg" alt="さっぽろまちづくりワークショップで参加者が制作した大通公園のレゴブロックモデル全景">
+              <figcaption>市民・学生28名で制作した大通公園レゴ®モデル全景。さっぽろテレビ塔から各ブロックの理想空間を並べて対話。</figcaption>
+            </figure>
+            <figure>
+              <img class="project-image" src="assets/sapporo-lego-hands.jpg" alt="レゴブロックを組み立てながら理想の公園像を形にするワークショップの手元風景">
+              <figcaption>レゴ®シリアスプレイ®による対話制作の様子。「まず手で考えてみる」ことで多様な立場からアイデアを引き出しました。</figcaption>
+            </figure>
           </div>
         </article>
 
-        <div class="msp-layout">
-          <div class="msp-copy">
-            <p class="record-year">2023–2024 / PUBLIC TRANSPORT INQUIRY</p>
+        <article class="case-layout case-layout--secondary">
+          <div class="case-copy">
+            <p class="record-year record-year--green">2023–2024 / PUBLIC TRANSPORT INQUIRY</p>
             <h3>MSP 公共交通探究<br>『E-T Project』</h3>
             <p>
               通学バスの減便、運賃の上昇、地方郊外で進む移動手段の縮小。
@@ -795,21 +822,21 @@
             </ul>
 
             <div class="recognition">
-              <p><strong>選出・受賞：</strong>全国オンライン Summit 2023 選出 / SSAS 2024 Originality賞 / 北海道高校生持続可能コンテスト 優秀賞</p>
+              <p><strong>選出・受賞：</strong>全国高校生 MY PROJECT AWARD 2023 オンラインSummit出場 / SSAS 2024 Originality賞 / 第6回 持続可能な世界・北海道高校生コンテスト 優秀賞</p>
             </div>
           </div>
 
           <div class="image-stack">
             <figure>
-              <img class="project-image" src="assets/msp-canvas.png" alt="E-T Projectのボードゲーム全体マップ。札幌市の地図と公共交通路線を活用したゲーム設計">
-              <figcaption>『E-T Project』ゲーム盤面マップ。札幌市の地図と交通網を落とし込んだボード設計。</figcaption>
+              <img class="project-image" src="assets/et-board-overview.jpg" alt="E-T Projectの完成版ボードゲーム一式。札幌市の地図盤面、CO2ゲージ、通貨カード、SDGs行動カード">
+              <figcaption>『E-T Project』完成版ボードゲーム一式。路線整備の意思決定とCO₂削減・資金管理を連動させた設計。</figcaption>
             </figure>
             <figure>
-              <img class="project-image" src="assets/msp-game-command.png" alt="E-T Projectにおけるコマンド・意思決定ルール表">
-              <figcaption>ゲーム内での路線整備・公共交通の選択とCO₂削減を連動させた意思決定ルール表。</figcaption>
+              <img class="project-image" src="assets/et-workshop.jpg" alt="E-T Projectのワークショップ実演風景。投影マップと卓上カードを使った体験学習">
+              <figcaption>投影マップとカードを用いたワークショップ実践の様子。参加者同士の対話と戦略選択を通じて地域交通を自分ごと化。</figcaption>
             </figure>
           </div>
-        </div>
+        </article>
 
         <div style="height: 64px"></div>
 
@@ -824,29 +851,29 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">EDUCATION</th>
-                <td>長期教育伴走指導</td>
-                <td>高校生の個別学習指導（数理・情報・英語）を長期伴走。全23回以上の板書アーカイブを残し、高校合格後も高校課程の自立学習を継続支援。</td>
+                <th scope="row">DX / LEADERSHIP</th>
+                <td>北見工大祭実行委員会 IT部門長</td>
+                <td>学園祭の業務DXと組織マネジメントを統括。会計申請・タスク管理・模擬店管理の電子化やGitHub・AI開発フローの標準化を推進し、後輩へ引き継げる持続可能な運用体制を構築。</td>
+              </tr>
+              <tr>
+                <th scope="row">EDUCATION / DX</th>
+                <td>長期個別学習指導 ＆ 自作LMS『StudyCompass』開発</td>
+                <td>高校生の数理・情報・英語を長期伴走（全23回以上の板書アーカイブ蓄積）。学習習慣定着や授業振替の課題を解決するため、Cloudflare Workers・AI提出確認・カレンダー同期を備えた個別指導LMSを独自開発・実運用。</td>
               </tr>
               <tr>
                 <th scope="row">EDUCATION</th>
-                <td>発達支援・教育現場実践</td>
-                <td>LITALICOワンダー、Minecraft CU、奈井江町サマーキャンプ、深川西高校の探究企画に参加。年齢や特性の異なる参加者が挑戦できる場を設計。</td>
-              </tr>
-              <tr>
-                <th scope="row">COMMUNITY</th>
-                <td>さっぽろまちづくりワークショップ</td>
-                <td>札幌市内の地域住民対話と、まちづくり協議会との共創に参加。地域の声を施策や活動につなげる対話の場を経験。</td>
+                <td>発達支援・プログラミング教育現場実践</td>
+                <td>LITALICOワンダー（発達支援メンター）および Minecraft CU（教育版マインクラフト指導）に従事。年齢や特性の異なる子どもたちが試行錯誤し、挑戦できる学びの場を伴走。</td>
               </tr>
               <tr>
                 <th scope="row">DIVERSITY</th>
                 <td>多文化共生プロジェクト「U too」</td>
-                <td>留学生と高校生をつなぐ交流プロジェクトを共同運営。助成金採択を受けて活動し、事業完了まで運営を担当。</td>
+                <td>留学生と高校生をつなぐ国際交流プロジェクトを共同運営。札幌市の助成金採択を受けて企画・運営・完了報告までを担当。</td>
               </tr>
               <tr>
                 <th scope="row">DX / EVENT</th>
                 <td>帯広畜産大学祭 出店DX</td>
-                <td>自作レジとAI購買データ分析を導入。時間帯別の値下げ戦略により、かき氷・うどんを完全完売。売上8万円・利益目標を達成。</td>
+                <td>自作レジとAI購買データ分析を導入。時間帯別の値下げ戦略により、かき氷・うどんを完全完売（売上8万円・利益目標を達成）。</td>
               </tr>
               <tr>
                 <th scope="row">LEADERSHIP</th>
@@ -864,48 +891,38 @@
         <div class="section-heading">
           <p class="section-kicker">Upcoming Initiatives<br>&amp; Vision</p>
           <div>
-            <h2 id="vision-title">構想・計画段階</h2>
+            <h2 id="vision-title">アントレプレナーシップセミナーⅡ ＆ 実証実験（FS）</h2>
             <p class="section-summary">
-              現在、企画・設計・検証を進めている取り組みです。実施済みの実績とは明確に区別して掲載しています。
+              小樽商科大学・北見工業大学・帯広畜産大学の三大学連携「アントレプレナーシップセミナーⅡ」の一環として、最終MVP構想とその実証実験（FS）を推進しています。実施済みの実績とは区別して掲載しています。
             </p>
           </div>
         </div>
 
         <div class="initiative-list">
           <article class="initiative">
-            <div class="status">PLANNING</div>
+            <div class="status">MVP GOAL</div>
             <div>
               <h3>ナナメイト <span lang="en">/ Nanameito</span></h3>
               <p>
-                学生パートナー（小樽商科大）とともに共同代表として構想中。大学生メンターによる「斜めの関係」とAIを組み合わせ、
-                不登校・通信制高校生が安心して人や社会とつながり、探究へ進めるサードプレイスを目指します。
+                学生パートナー（小樽商科大）と共同推進する、アントレプレナーシップセミナーⅡにおける最終MVPゴール。
+                親や教員（縦）でも同級生（横）でもない大学生メンターによる「斜めの関係」とAI行動ログ解析を掛け合わせ、
+                中高生が安心して人や社会とつながり、探究や進路選択へ踏み出せるサードプレイスを目指します。
               </p>
             </div>
-            <div class="initiative-note">北見工大ビジコン<br>企画・策定中</div>
+            <div class="initiative-note">三大学連携アントレⅡ<br>最終MVPゴール</div>
           </article>
 
           <article class="initiative">
-            <div class="status">PROTOTYPING</div>
+            <div class="status">FS READY</div>
             <div>
-              <h3>地方創生マインクラフト脱出ゲーム</h3>
+              <h3>FS実証実験：『ミライ創生村』マインクラフトイベント</h3>
               <p>
-                過疎化、都市計画、地域資源といったテーマを、Minecraft上の謎解きと意思決定へ変換する教育ゲーム。
-                参加者が地域課題を自分の判断として考えられる体験を企画設計しています。
+                『ナナメイト』の実現可能性を検証するFS（実証実験）として実施準備中の、自己内省型・地方創生マインクラフトイベント。
+                過疎地域を舞台に非対称な役割分担と対話で地域課題を解決するワールド（統合版・教育版両対応）、行動ログからのAI成長カルテ・本人確認UI、
+                専用クラウド起動基盤までプロトタイプを構築済み。体験を通じて自己効力感や受容性を検証します。
               </p>
             </div>
-            <div class="initiative-note">企画設計・<br>コマンド実装中</div>
-          </article>
-
-          <article class="initiative">
-            <div class="status">RESEARCH</div>
-            <div>
-              <h3>ローカル・オプティマイズ</h3>
-              <p>
-                地方における高卒就職の一人一社制が生む構造的な選択肢の狭さに向き合う構想。
-                自治体・高校・地域企業との対話を通じ、探究学習と進路選択を接続するプラットフォームを検討しています。
-              </p>
-            </div>
-            <div class="initiative-note">構想推進中<br>フィールドワーク</div>
+            <div class="initiative-note">ナナメイト FS実証<br>プロトタイプ構築済</div>
           </article>
         </div>
       </div>
@@ -941,7 +958,7 @@
               <li><strong>FACILITATION</strong><span>住民・生徒・学生が対話しやすいワークショップ設計と進行</span></li>
               <li><strong>PROJECT DESIGN</strong><span>地域課題を、ゲーム・探究・イベントなど参加可能な体験へ翻訳</span></li>
               <li><strong>DATA / DX</strong><span>Python・業務自動化・購買データ分析を用いた運営改善</span></li>
-              <li><strong>TOOLS</strong><span>Python / JavaScript / HTML・CSS / GitHub / Minecraft Education</span></li>
+              <li><strong>TOOLS</strong><span>Python / JavaScript / Cloudflare Workers / GAS / HTML・CSS / GitHub / Minecraft (Bedrock・Education)</span></li>
             </ul>
           </div>
 
